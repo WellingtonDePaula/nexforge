@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "GameBoard",
+  title: "nexforge",
   description: "Organização de tarefas para equipes de desenvolvimento de jogos Unity",
 };
 
@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* Aplica a paleta salva antes da primeira pintura, evitando o "piscar" de cores. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var p=localStorage.getItem("gameboard:paleta");if(p)document.documentElement.dataset.paleta=p}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var p=localStorage.getItem("nexforge:paleta");if(p)document.documentElement.dataset.paleta=p}catch(e){}` }} />
       </head>
       <body>
         <ToastProvider>

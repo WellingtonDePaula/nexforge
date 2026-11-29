@@ -1,6 +1,6 @@
-# GameBoard – Frontend
+# nexforge – Frontend
 
-Interface do GameBoard (Trabalho AV6 – IFC): quadro kanban para equipes de desenvolvimento de jogos Unity.
+Interface do nexforge (Trabalho AV6 – IFC): quadro kanban para equipes de desenvolvimento de jogos Unity.
 Next.js (App Router) + TypeScript + Tailwind CSS, consumindo a API Flask do backend.
 
 ## Telas

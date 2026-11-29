@@ -17,7 +17,7 @@ export function CartaoAutenticacao({ titulo, subtitulo, children }: { titulo: st
       >
         <div className="flex items-center gap-2.5">
           <Logo tamanho={32} />
-          <span className="font-titulo text-xl font-semibold">GameBoard</span>
+          <span className="font-titulo text-xl font-semibold">NexForge</span>
         </div>
         <div className="max-w-md">
           <p className="font-titulo text-3xl font-semibold leading-snug">Cada tarefa do jogo, num só quadro.</p>
@@ -31,7 +31,7 @@ export function CartaoAutenticacao({ titulo, subtitulo, children }: { titulo: st
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
             <Logo tamanho={28} />
-            <span className="font-titulo text-lg font-semibold text-texto">GameBoard</span>
+            <span className="font-titulo text-lg font-semibold text-texto">NexForge</span>
           </div>
           <h1 className="font-titulo text-3xl font-semibold tracking-tight text-texto">{titulo}</h1>
           <p className="mb-7 mt-1 text-sm text-suave">{subtitulo}</p>

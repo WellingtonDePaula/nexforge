@@ -22,7 +22,7 @@ export function Navbar() {
       <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-4 px-4">
         <Link href="/projetos" className="flex items-center gap-2.5">
           <Logo />
-          <span className="font-titulo text-lg font-semibold tracking-tight text-texto">GameBoard</span>
+          <span className="font-titulo text-lg font-semibold tracking-tight text-texto">NexForge</span>
         </Link>
         <nav className="flex items-center gap-1">
           {link("/projetos", "Projetos")}

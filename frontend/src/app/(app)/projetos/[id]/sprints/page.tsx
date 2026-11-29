@@ -94,7 +94,7 @@ export default function PaginaSprints() {
   // Abre o quadro já filtrado pela sprint escolhida.
   function verNoQuadro(s: Sprint) {
     try {
-      localStorage.setItem(`gameboard:filtros:${projeto.id}`, JSON.stringify({ ...FILTROS_VAZIOS, sprint: String(s.id) }));
+      localStorage.setItem(`nexforge:filtros:${projeto.id}`, JSON.stringify({ ...FILTROS_VAZIOS, sprint: String(s.id) }));
     } catch { /* ignora */ }
     router.push(`/projetos/${projeto.id}`);
   }

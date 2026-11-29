@@ -15,7 +15,7 @@ interface ContextoAuth {
 }
 
 const Contexto = createContext<ContextoAuth | null>(null);
-const CHAVE_ORG = "gameboard:organizacao";
+const CHAVE_ORG = "nexforge:organizacao";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();

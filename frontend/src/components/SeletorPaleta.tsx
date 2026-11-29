@@ -8,7 +8,7 @@ const PALETAS = [
 ] as const;
 
 type IdPaleta = (typeof PALETAS)[number]["id"];
-export const CHAVE_PALETA = "gameboard:paleta";
+export const CHAVE_PALETA = "nexforge:paleta";
 
 /** Alterna entre as paletas. A escolha fica no navegador e é aplicada em <html data-paleta>. */
 export function SeletorPaleta() {

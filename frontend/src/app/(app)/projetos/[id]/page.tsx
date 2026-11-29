@@ -16,7 +16,7 @@ import type { ColunaQuadro, Sprint, Tarefa } from "@/types";
 export default function PaginaQuadro() {
   const { projeto, membros, areas, etiquetas, podeEditar } = useProjeto();
   const { avisar } = useToast();
-  const chaveFiltros = `gameboard:filtros:${projeto.id}`;
+  const chaveFiltros = `nexforge:filtros:${projeto.id}`;
 
   const [filtros, setFiltros] = useState<EstadoFiltros>(FILTROS_VAZIOS);
   const [filtrosLidos, setFiltrosLidos] = useState(false);
