@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Tema = modo (claro/escuro, automático pelo sistema) x paleta (neutro/terroso, escolhida na barra).
+  Valores em "R G B" para funcionarem com opacidade (ex.: bg-tinta/5).
+  Para ajustar o visual, edite apenas este bloco.
+*/
+
+/* ---------- Paleta NEUTRO: cinzas quentes + azul-petróleo ---------- */
+:root {
+  color-scheme: light dark;
+  --c-fundo: 247 246 243;
+  --c-painel: 255 255 255;
+  --c-borda: 226 223 217;
+  --c-texto: 32 31 29;
+  --c-corpo: 64 62 58;
+  --c-suave: 107 104 98;
+  --c-fraco: 150 146 139;
+  --c-destaque: 31 111 120;
+  --c-destaque-escuro: 22 86 94;
+  --c-destaque-texto: 22 86 94;
+  --c-destaque-sobre: 255 255 255;
+  --c-erro: 185 28 28;
+  --c-aviso: 161 98 7;
+  --c-sucesso: 4 120 87;
+  --c-info: 3 105 161;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-fundo: 24 24 23;
+    --c-painel: 32 32 30;
+    --c-borda: 56 55 52;
+    --c-texto: 236 234 229;
+    --c-corpo: 205 202 195;
+    --c-suave: 160 157 150;
+    --c-fraco: 118 115 108;
+    --c-destaque: 79 163 172;
+    --c-destaque-escuro: 62 140 149;
+    --c-destaque-texto: 126 193 200;
+    --c-destaque-sobre: 15 25 26;
+    --c-erro: 252 165 165;
+    --c-aviso: 252 211 77;
+    --c-sucesso: 110 231 183;
+    --c-info: 125 211 252;
+  }
+}
+
+/* ---------- Paleta TERROSO: areia, terracota e tons de oliva ---------- */
+:root[data-paleta="terroso"] {
+  --c-fundo: 246 241 232;
+  --c-painel: 252 249 243;
+  --c-borda: 224 214 197;
+  --c-texto: 43 36 28;
+  --c-corpo: 76 67 56;
+  --c-suave: 117 106 92;
+  --c-fraco: 160 148 132;
+  --c-destaque: 178 84 52;
+  --c-destaque-escuro: 150 66 38;
+  --c-destaque-texto: 150 66 38;
+  --c-destaque-sobre: 255 255 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-paleta="terroso"] {
+    --c-fundo: 30 26 22;
+    --c-painel: 40 35 29;
+    --c-borda: 66 58 48;
+    --c-texto: 238 230 217;
+    --c-corpo: 212 203 189;
+    --c-suave: 168 158 143;
+    --c-fraco: 125 116 103;
+    --c-destaque: 212 124 88;
+    --c-destaque-escuro: 190 104 70;
+    --c-destaque-texto: 232 160 126;
+    --c-destaque-sobre: 36 22 14;
+  }
+}
+
+body {
+  @apply bg-fundo font-sans text-corpo antialiased;
+}
+
+h1, h2, h3 { @apply text-texto; }
+
+@layer components {
+  .campo {
+    @apply w-full rounded-md border border-borda bg-painel px-3 py-2 text-sm text-texto
+      placeholder:text-fraco focus:border-destaque focus:outline-none focus:ring-1 focus:ring-destaque
+      disabled:opacity-50;
+  }
+  .rotulo { @apply mb-1 block text-xs font-medium text-suave; }
+  .cartao { @apply rounded-lg border border-borda bg-painel; }
+  .titulo-pagina { @apply font-titulo text-3xl font-semibold tracking-tight text-texto; }
+}
+
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--c-borda)) transparent; }
