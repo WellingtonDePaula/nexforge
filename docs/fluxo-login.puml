@@ -1,0 +1,31 @@
+@startuml
+title GameBoard - Fluxo de login
+
+actor "Usuário" as Usuario
+participant "Tela de login\n(Next.js)" as Front
+participant "AuthRoutes" as Routes
+participant "AuthService" as Service
+participant "Usuario\n(Model)" as Model
+database "PostgreSQL" as Db
+
+Usuario -> Front : informa email e senha
+Front -> Routes : POST /api/auth/login
+Routes -> Routes : valida corpo (schema)
+Routes -> Service : autenticar(email, senha)
+Service -> Model : buscar por email
+Model -> Db : SELECT
+Db --> Model : registro do usuário
+Model --> Service : usuário
+
+alt usuário inexistente, senha incorreta ou usuário inativo
+  Service --> Routes : erro de autenticação
+  Routes --> Front : 401 Não autorizado
+  Front --> Usuario : exibe mensagem de erro
+else credenciais válidas
+  Service -> Service : confere hash da senha
+  Service -> Service : gera token de acesso e de renovação (JWT)
+  Service --> Routes : tokens e organizações do usuário
+  Routes --> Front : 200 OK + cookies httpOnly
+  Front --> Usuario : redireciona para a lista de projetos
+end
+@enduml

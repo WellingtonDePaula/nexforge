@@ -1,0 +1,40 @@
+@startuml
+title GameBoard - Visão geral da arquitetura
+skinparam componentStyle rectangle
+
+actor "Usuário" as Usuario
+
+node "Navegador" {
+  [Páginas React hidratadas] as UI
+}
+
+node "Vercel" {
+  package "Frontend Next.js" {
+    [Páginas e componentes\n(Tailwind)] as Paginas
+    [Services de API\n(fetch)] as ApiCliente
+    [Rewrite /api/*] as Rewrite
+  }
+  package "Backend Flask" {
+    [Routes\n(flask-smorest)] as Routes
+    [Schemas\n(validação)] as Schemas
+    [Services\n(regras de negócio)] as Services
+    [Models\n(SQLAlchemy)] as Models
+    [Autenticação\n(JWT)] as Jwt
+  }
+}
+
+database "PostgreSQL\n(ano corrente)" as Db
+database "PostgreSQL\n(histórico)" as DbHist
+
+Usuario --> UI
+UI --> Paginas
+Paginas --> ApiCliente
+ApiCliente --> Rewrite : /api/...
+Rewrite --> Routes : HTTP + JSON
+Routes --> Jwt : valida token
+Routes --> Schemas : valida entrada
+Routes --> Services
+Services --> Models
+Models --> Db : SQL
+Services ..> DbHist : arquivamento anual
+@enduml
