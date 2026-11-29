@@ -1,0 +1,6 @@
+Espaço para imagens (opcional)
+
+login.jpg  -> arte do painel lateral das telas de login e cadastro (vertical, ~1200x1600).
+              Se o arquivo não existir, o painel usa só a cor da paleta.
+
+Logo: edite src/components/Logo.tsx (há instruções no comentário do arquivo).
