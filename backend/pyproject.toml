@@ -1,0 +1,26 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Wellz", email = "owellingtondepaula@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.0,<4",
+    "flask-jwt-extended>=4.6",
+    "flask-migrate>=4.0",
+    "flask-smorest>=0.46",
+    "flask-sqlalchemy>=3.1",
+    "psycopg[binary]>=3.1",
+    "pytest>=8.0",
+    "python-dotenv>=1.0",
+    "sqlalchemy>=2.0",
+]
+
+[project.scripts]
+backend = "backend:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
